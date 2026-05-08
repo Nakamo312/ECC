@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# setuptools
+*.egg-info/
+build/
+dist/
+
+# native extensions
+*.so
+*.pyd
+
+# pytest
+.pytest_cache/
+
+# virtualenv
+.venv/
+venv/
+
+# coverage
+.coverage
+htmlcov/
+
+# editors
+.vscode/
+.idea/
+
+# misc
+.DS_Store
