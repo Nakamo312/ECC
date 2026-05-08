@@ -84,3 +84,67 @@ def test_infinity_point():
     assert O.y is None
     assert O.curve is E
     assert repr(O) == "Point(infinity)"
+
+def test_point_negative():
+    E = ecc.Curve(17, 2, 2)
+    P = E.point(5, 1)
+
+    Q = -P
+
+    assert Q.x == 5
+    assert Q.y == 16
+    assert Q.curve is E
+
+
+def test_infinity_negative():
+    E = ecc.Curve(17, 2, 2)
+    O = E.infinity()
+
+    assert (-O).x is None
+    assert (-O).y is None
+    assert (-O).curve is E
+
+def test_point_addition_regular():
+    E = ecc.Curve(17, 2, 2)
+
+    P = E.point(5, 1)
+    Q = E.point(6, 3)
+
+    R = P + Q
+
+    assert R.x == 10
+    assert R.y == 6
+
+
+def test_point_doubling():
+    E = ecc.Curve(17, 2, 2)
+
+    P = E.point(5, 1)
+
+    R = P + P
+
+    assert R.x == 6
+    assert R.y == 3
+
+
+def test_point_add_inverse_is_infinity():
+    E = ecc.Curve(17, 2, 2)
+
+    P = E.point(5, 1)
+
+    R = P + (-P)
+
+    assert R.x is None
+    assert R.y is None
+
+
+def test_point_add_infinity():
+    E = ecc.Curve(17, 2, 2)
+
+    P = E.point(5, 1)
+    O = E.infinity()
+
+    assert (P + O).x == P.x
+    assert (P + O).y == P.y
+    assert (O + P).x == P.x
+    assert (O + P).y == P.y
