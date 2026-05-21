@@ -9,6 +9,7 @@ typedef struct {
     mpz_t p;
     mpz_t a;
     mpz_t b;
+    int initialized;
 } CurveObject;
 
 extern PyTypeObject CurveType;

@@ -1,3 +1,3 @@
-from ._core import Curve, Point
+from ._core import Curve, Point, ternary_digits
 
-__all__ = ["Curve", "Point"]
+__all__ = ["Curve", "Point", "ternary_digits"]
